@@ -73,6 +73,8 @@ bash ../_tools/deploy_local.sh keestore             # backend + frontend
 bash ../_tools/deploy_local.sh keestore --frontend  # frontend only (fastest)
 ```
 
+**Visual Studio.** Open `Kubuno.Keestore.slnx` in Visual Studio Community: it lists the Rust server (`server/Kubuno.Keestore.Server.rsproj`, built through the Kubuno Rust SDK) and the web frontend (`web/Kubuno.Keestore.Web.esproj`), the server building after the web bundle. The Kubuno Visual Studio extension (repository `vskubuno`) provides the Rust project support. The command-line workflow above works unchanged.
+
 ## 📦 Tech stack
 
 Rust 2021 · Axum 0.7 · Tokio · SQLx 0.8 (PostgreSQL 16, schema `keestore`) - React 19 · TypeScript · Vite · Tailwind CSS v4 · Zustand · React Query, with in-browser KDBX 4 cryptography, on the shared `@kubuno/sdk`, `@ui` and `@kubuno/drive` surfaces.
