@@ -9,6 +9,10 @@ number at release time, and CI publishes that section as the GitHub Release note
 
 ## [Unreleased]
 
+### Added
+
+- **Demo mode** (`KUBUNO_DEMO_MODE=1`, set by the core on a public demo). The breach check (an external service) is refused with HTTP 403 ("Disabled in the demo") and its button is disabled. The vault is end-to-end encrypted, so no sample entries are seeded.
+
 ## [0.1.10] - 2026-12-10
 
 ### Changed

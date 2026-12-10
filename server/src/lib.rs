@@ -4,6 +4,7 @@
 pub const SCHEMA: &str = "keestore";
 
 pub mod config;
+pub mod demo;
 pub mod errors;
 pub mod events;
 pub mod handlers;

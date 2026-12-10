@@ -11,6 +11,7 @@ import {
 import { Button, Input } from '@ui'
 import { ConfirmDialog } from '@ui'
 import { argon2d, argon2id } from 'hash-wasm'
+import { useKeestoreDemo } from './demo'
 
 // kdbxweb NE FOURNIT PAS d'implémentation Argon2 : les coffres KDBX4 utilisent Argon2
 // comme KDF, donc sans cet enregistrement `Kdbx.load` lève « argon2 not implemented ».
@@ -362,6 +363,7 @@ function EntryDetail({ entry, onClose }: { entry: Entry; onClose: () => void }) 
   const [showPwd, setShowPwd]   = useState(false)
   const [hibp,    setHibp]      = useState<number | null>(null)
   const [checking, setChecking] = useState(false)
+  const demo = useKeestoreDemo()
 
   const checkHibp = async () => {
     if (!entry.password) return
@@ -417,7 +419,8 @@ function EntryDetail({ entry, onClose }: { entry: Entry; onClose: () => void }) 
             <div className="mt-2 flex items-center gap-2 no-print">
               <button
                 onClick={checkHibp}
-                disabled={checking}
+                disabled={checking || demo}
+                title={demo ? t('kee_demo_breach_disabled', { defaultValue: 'The breach check contacts an external service: disabled in the demo.' }) : undefined}
                 className="flex items-center gap-1.5 text-xs text-text-tertiary hover:text-primary transition-colors disabled:opacity-50"
               >
                 {checking ? <RefreshCw size={12} className="animate-spin" /> : <Shield size={12} />}

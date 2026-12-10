@@ -22,6 +22,10 @@ impl AppState {
     /// defaults if the lock was poisoned by a panicking writer - a lost value
     /// must never take a protection down.
     pub fn instance(&self) -> InstanceConfig {
-        self.instance.read().map(|c| c.clone()).unwrap_or_default()
+        let mut cfg = self.instance.read().map(|c| c.clone()).unwrap_or_default();
+        if self.settings.demo_mode {
+            cfg.enable_hibp = false;
+        }
+        cfg
     }
 }
